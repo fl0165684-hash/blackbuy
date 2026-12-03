@@ -21,6 +21,39 @@ h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:18px 0}.hero p{color:v
 .note{margin-top:30px;padding:17px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6}
 footer{border-top:1px solid var(--line);padding:25px 22px;color:#777382;text-align:center;font-size:12px}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}}@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding-top:25px}.art{height:165px}}
+
+/* BLACKBUY — camada visual 3D */
+body{background:
+  radial-gradient(ellipse at 78% 12%,rgba(145,77,220,.22),transparent 30%),
+  radial-gradient(ellipse at 8% 48%,rgba(77,42,130,.12),transparent 32%),var(--bg)}
+.hero{position:relative;isolation:isolate}
+.hero:after{content:"";position:absolute;z-index:-1;right:-405px;top:-5px;width:390px;height:390px;border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.32),transparent 10%),
+  radial-gradient(circle at 35% 30%,#d9b8ff 0%,#9257d6 22%,#43205f 52%,#171020 72%);
+  box-shadow:inset -24px -28px 55px rgba(0,0,0,.65),inset 12px 10px 35px rgba(255,255,255,.18),0 0 90px rgba(164,103,255,.32);
+  transform:perspective(700px) rotateY(-24deg) rotateX(12deg);animation:orbFloat 7s ease-in-out infinite}
+.hero:before{content:"";position:absolute;z-index:-1;right:-315px;top:75px;width:290px;height:290px;border:1px solid rgba(218,190,255,.38);border-radius:50%;
+  transform:perspective(700px) rotateY(58deg) rotateX(65deg);box-shadow:0 0 35px rgba(181,140,255,.2)}
+@keyframes orbFloat{0%,100%{transform:perspective(700px) rotateY(-24deg) rotateX(12deg) translateY(0)}50%{transform:perspective(700px) rotateY(-16deg) rotateX(18deg) translateY(-16px)}}
+.grid{perspective:1200px}
+.card{position:relative;transform-style:preserve-3d;box-shadow:0 12px 28px rgba(0,0,0,.24);will-change:transform}
+.card:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:0;
+  background:linear-gradient(125deg,rgba(255,255,255,.16),transparent 28%,transparent 70%,rgba(181,140,255,.12));transition:opacity .25s}
+.card:hover{transform:translateY(-9px) rotateX(4deg) rotateY(-3deg) scale(1.015);border-color:#a77be0;
+  box-shadow:0 24px 45px rgba(0,0,0,.42),0 0 28px rgba(151,91,218,.17)}
+.card:hover:before{opacity:1}
+.art{position:relative;overflow:hidden;transform:translateZ(18px);background:radial-gradient(ellipse at 50% 42%,#593778 0%,#30213f 36%,#17141f 75%)}
+.art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(222,197,255,.2);border-radius:50%;box-shadow:0 0 35px rgba(181,140,255,.15);transform:rotateX(65deg);animation:orbit 12s linear infinite}
+.art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent 38%,rgba(181,140,255,.08));pointer-events:none}
+.art{ text-shadow:0 12px 22px rgba(0,0,0,.55)}
+.info{position:relative;transform:translateZ(10px)}
+.link{transition:transform .2s,box-shadow .2s,background .2s}
+.link:hover{transform:translateY(-2px);background:#493265;box-shadow:0 8px 22px rgba(151,91,218,.2)}
+@keyframes orbit{to{transform:rotateX(65deg) rotateZ(360deg)}}
+@media(max-width:1050px){.hero:after{right:-300px;width:290px;height:290px}.hero:before{right:-240px;width:220px;height:220px}}
+@media(max-width:800px){.hero:before,.hero:after{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
