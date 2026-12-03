@@ -3,148 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08090d">
 <title>BLACKBUY — Achados inteligentes</title>
-<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=4v5qUXAr619TXaw9gvHP-ZSz0nmRHwMzXh9sRaOhua4_b880NChMWr4uAzpTB56x1ftDOHrTIgLBhcRUpn3lQZlnBduR45pt2vHbhEtsFhQbZhpXtOJeTyDp3SPlS1SCmG2un_riQ9sisCisp8T8b6yrKVCuKoQtM4QzIMH0FScnX83kLTOfVLqZqjYqnMac8wd4ltTC_OXa6JoHyeg0YO5bdMrRkqQc6hjGVqkf4ove6nwGu_HPqcA7lukttYF6QaZtnkvmLrdp2_YmioP7w0X-o2wkLvGXIhkVLGFCbo3YmcAF9TIsVb-H-LE4wDAB" charset="UTF-8">
-/* Interações 3D por mouse e toque */
-const hero=document.querySelector('.hero');
-const hint=document.createElement('div');
-hint.className='interaction-hint';
-hint.innerHTML='<span>↻</span> Arraste a esfera para girar · Toque nos produtos';
-hero.appendChild(hint);
-const orb=document.createElement('div');
-orb.className='orbit-label';orb.textContent='BLACKBUY · EXPLORE EM 3D';
-hero.appendChild(orb);
-let dragging=false,startX=0,startY=0,rotY=-24,rotX=12;
-hero.addEventListener('pointerdown',e=>{
- if(e.pointerType==='mouse' && e.button!==0)return;
- const rect=hero.getBoundingClientRect();
- if(e.clientX<rect.left+rect.width*.48)return;
- dragging=true;startX=e.clientX;startY=e.clientY;
- hero.setPointerCapture?.(e.pointerId);
-});
-hero.addEventListener('pointermove',e=>{
- if(!dragging)return;
- const dx=e.clientX-startX,dy=e.clientY-startY;
- rotY=Math.max(-75,Math.min(75,rotY+dx*.45));
- rotX=Math.max(-35,Math.min(45,rotX-dy*.35));
- hero.style.setProperty('--orb-transform','perspective(700px) rotateY('+rotY+'deg) rotateX('+rotX+'deg)');
- const style=document.getElementById('orb-drag-style')||document.createElement('style');
- style.id='orb-drag-style';
- style.textContent='.hero:after{animation:none!important;transform:var(--orb-transform)!important}';
- if(!style.parentNode)document.head.appendChild(style);
- startX=e.clientX;startY=e.clientY;
-});
-function stopDrag(){dragging=false}
-hero.addEventListener('pointerup',stopDrag);hero.addEventListener('pointercancel',stopDrag);
-document.querySelectorAll('.card').forEach(card=>{
- card.setAttribute('tabindex','0');card.setAttribute('role','button');
- card.setAttribute('aria-label','Selecionar '+(card.querySelector('h3')?.textContent||'produto'));
- function selectCard(){
-  const was=card.classList.contains('is-selected');
-  document.querySelectorAll('.card.is-selected').forEach(c=>c.classList.remove('is-selected'));
-  if(!was)card.classList.add('is-selected');
- }
- card.addEventListener('click',e=>{if(e.target.closest('a'))return;selectCard()});
- card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectCard()}});
- card.addEventListener('pointermove',e=>{
-  if(e.pointerType!=='mouse'||e.buttons)return;
-  const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  card.style.transform='translateY(-7px) rotateX('+(-y*8)+'deg) rotateY('+(x*9)+'deg) scale(1.015)';
- });
- card.addEventListener('pointerleave',()=>{card.style.transform=''});
-});
-
-</script><style>
-:root{--bg:#08080c;--panel:#12121a;--muted:#a5a2b2;--accent:#b58cff;--line:#272432}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#241638 0,transparent 32%),var(--bg);color:#f7f4ff;font-family:Inter,Arial,sans-serif}
-header{max-width:1160px;margin:auto;padding:25px 22px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900;letter-spacing:3px}.logo span{color:var(--accent)}
-nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
-main{max-width:1160px;margin:auto;padding:45px 22px 80px}
-.hero{padding:55px 0 48px;max-width:720px}.eyebrow{color:var(--accent);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:18px 0}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:560px}
-.search{display:flex;gap:10px;margin-top:28px;max-width:560px}.search input{flex:1;min-width:0;background:#15141d;border:1px solid var(--line);border-radius:12px;padding:16px;color:white;font-size:15px;outline:none}.search input:focus{border-color:var(--accent)}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:25px 0 20px}.section-head h2{font-size:25px;margin:0}.section-head p{margin:7px 0 0;color:var(--muted);font-size:13px}
-.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 26px}.filter{border:1px solid var(--line);background:#111019;color:#c9c4d4;border-radius:30px;padding:10px 16px;cursor:pointer}.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:#160d23}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(150deg,#171520,#101017);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#8063a9}
-.art{height:190px;display:grid;place-items:center;background:radial-gradient(circle,#30213f,#17141f 70%);font-size:76px}.info{padding:18px}.tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}.info h3{font-size:18px;margin:9px 0}.info p{font-size:13px;line-height:1.5;color:var(--muted);min-height:40px}.link{display:block;text-align:center;text-decoration:none;background:#292035;color:#d9c5ff;padding:12px;border-radius:10px;margin-top:16px;font-size:13px;font-weight:700}
-.note{margin-top:30px;padding:17px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6}
-footer{border-top:1px solid var(--line);padding:25px 22px;color:#777382;text-align:center;font-size:12px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}}@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding-top:25px}.art{height:165px}}
-
-/* BLACKBUY — camada visual 3D */
-body{background:
-  radial-gradient(ellipse at 78% 12%,rgba(145,77,220,.22),transparent 30%),
-  radial-gradient(ellipse at 8% 48%,rgba(77,42,130,.12),transparent 32%),var(--bg)}
-.hero{position:relative;isolation:isolate}
-.hero:after{content:"";position:absolute;z-index:-1;right:-405px;top:-5px;width:390px;height:390px;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.32),transparent 10%),
-  radial-gradient(circle at 35% 30%,#d9b8ff 0%,#9257d6 22%,#43205f 52%,#171020 72%);
-  box-shadow:inset -24px -28px 55px rgba(0,0,0,.65),inset 12px 10px 35px rgba(255,255,255,.18),0 0 90px rgba(164,103,255,.32);
-  transform:perspective(700px) rotateY(-24deg) rotateX(12deg);animation:orbFloat 7s ease-in-out infinite}
-.hero:before{content:"";position:absolute;z-index:-1;right:-315px;top:75px;width:290px;height:290px;border:1px solid rgba(218,190,255,.38);border-radius:50%;
-  transform:perspective(700px) rotateY(58deg) rotateX(65deg);box-shadow:0 0 35px rgba(181,140,255,.2)}
-@keyframes orbFloat{0%,100%{transform:perspective(700px) rotateY(-24deg) rotateX(12deg) translateY(0)}50%{transform:perspective(700px) rotateY(-16deg) rotateX(18deg) translateY(-16px)}}
-.grid{perspective:1200px}
-.card{position:relative;transform-style:preserve-3d;box-shadow:0 12px 28px rgba(0,0,0,.24);will-change:transform}
-.card:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;opacity:0;
-  background:linear-gradient(125deg,rgba(255,255,255,.16),transparent 28%,transparent 70%,rgba(181,140,255,.12));transition:opacity .25s}
-.card:hover{transform:translateY(-9px) rotateX(4deg) rotateY(-3deg) scale(1.015);border-color:#a77be0;
-  box-shadow:0 24px 45px rgba(0,0,0,.42),0 0 28px rgba(151,91,218,.17)}
-.card:hover:before{opacity:1}
-.art{position:relative;overflow:hidden;transform:translateZ(18px);background:radial-gradient(ellipse at 50% 42%,#593778 0%,#30213f 36%,#17141f 75%)}
-.art:before{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(222,197,255,.2);border-radius:50%;box-shadow:0 0 35px rgba(181,140,255,.15);transform:rotateX(65deg);animation:orbit 12s linear infinite}
-.art:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.1),transparent 38%,rgba(181,140,255,.08));pointer-events:none}
-.art{ text-shadow:0 12px 22px rgba(0,0,0,.55)}
-.info{position:relative;transform:translateZ(10px)}
-.link{transition:transform .2s,box-shadow .2s,background .2s}
-.link:hover{transform:translateY(-2px);background:#493265;box-shadow:0 8px 22px rgba(151,91,218,.2)}
-@keyframes orbit{to{transform:rotateX(65deg) rotateZ(360deg)}}
-@media(max-width:1050px){.hero:after{right:-300px;width:290px;height:290px}.hero:before{right:-240px;width:220px;height:220px}}
-@media(max-width:800px){.hero:before,.hero:after{display:none}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-
-
-/* Elementos 3D interativos */
-.hero:after{cursor:grab;touch-action:pan-y;transition:filter .25s}
-.hero:after:active{cursor:grabbing}
-.hero:after{background:
- radial-gradient(circle at 30% 26%,rgba(255,255,255,.92) 0 1.2%,transparent 2.8%),
- radial-gradient(circle at 36% 30%,#f2ddff 0%,#c58aff 12%,#8c4bd1 29%,#49216d 54%,#160e22 76%);
-}
-.hero .orbit-label{position:absolute;right:-250px;top:145px;z-index:1;padding:9px 13px;border:1px solid rgba(210,175,255,.35);border-radius:99px;background:rgba(20,12,31,.72);color:#dfc8ff;font-size:11px;letter-spacing:1px;backdrop-filter:blur(12px);pointer-events:none}
-.card{cursor:pointer;transition:transform .18s ease,border-color .2s,box-shadow .2s}
-.card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.card .art{transition:transform .2s ease}
-.card.is-selected{border-color:#c29aff;box-shadow:0 0 0 1px rgba(194,154,255,.35),0 20px 50px rgba(126,65,190,.25)}
-.card.is-selected .art{transform:translateZ(28px) scale(1.035)}
-.interaction-hint{display:inline-flex;align-items:center;gap:8px;margin-top:15px;color:#c7a9f2;font-size:12px}
-.interaction-hint span{display:inline-grid;place-items:center;width:25px;height:25px;border:1px solid rgba(181,140,255,.4);border-radius:50%}
-@media(max-width:1050px){.hero .orbit-label{right:-190px;top:115px}}
-@media(max-width:800px){.hero .orbit-label{display:none}}
-
+<style>
+:root{--bg:#08090d;--panel:#11131b;--muted:#a6a9b8;--accent:#a78bfa;--line:#292c39;--cyan:#69e0d0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#222b42 0,transparent 42%),var(--bg);color:#f7f8fc;font-family:Inter,Arial,sans-serif;overflow-x:hidden}
+header{max-width:1180px;margin:auto;padding:23px 22px;display:flex;justify-content:space-between;align-items:center}.logo{font-size:24px;font-weight:950;letter-spacing:3px}.logo span{color:var(--cyan)}nav{display:flex;gap:24px;font-size:13px;color:var(--muted)}nav a{color:inherit;text-decoration:none}nav a:hover{color:white}
+main{max-width:1180px;margin:auto;padding:24px 22px 80px}.hero{display:grid;grid-template-columns: .9fr 1.1fr;align-items:center;gap:20px;min-height:550px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:800}h1{font-size:clamp(42px,6vw,72px);line-height:1.02;margin:18px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);font-size:16px;line-height:1.7;max-width:470px}.cta{display:inline-block;margin-top:16px;padding:13px 19px;border-radius:10px;background:var(--cyan);color:#061310;text-decoration:none;font-size:13px;font-weight:900}
+.stage{height:440px;position:relative;perspective:1100px;display:flex;align-items:center;justify-content:center;touch-action:pan-y;user-select:none}.stage:before{content:"";position:absolute;width:78%;height:68%;border-radius:50%;background:radial-gradient(ellipse,rgba(86,224,208,.13),transparent 68%);filter:blur(20px)}.stage-label{position:absolute;top:15px;right:10px;color:#777f91;font-size:10px;letter-spacing:2px}
+.deck{width:100%;height:330px;position:relative;transform-style:preserve-3d}.showcase-card{position:absolute;left:50%;top:50%;width:min(280px,58vw);height:315px;margin:-157px 0 0 -140px;border:1px solid #343949;border-radius:23px;background:linear-gradient(145deg,#202636,#11151f 72%);box-shadow:0 28px 70px #0009;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s,filter .4s;backface-visibility:hidden;overflow:hidden}.showcase-card:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff12,transparent 40%,#69e0d010);pointer-events:none}.showcase-card .visual{font-size:100px;filter:drop-shadow(0 22px 18px #0009);transform:translateZ(35px);transition:transform .35s}.showcase-card:hover .visual{transform:translateZ(55px) rotate(-8deg) scale(1.12)}.showcase-card small{margin-top:20px;color:var(--cyan);letter-spacing:2px;font-size:10px;text-transform:uppercase}.showcase-card strong{font-size:20px;margin-top:8px}.showcase-card em{font-style:normal;color:#a8adbb;font-size:12px;margin-top:7px}.stage-controls{position:absolute;bottom:4px;display:flex;align-items:center;gap:16px;z-index:4}.round{width:42px;height:42px;border-radius:50%;border:1px solid #444b5d;background:#141925;color:white;font-size:20px;cursor:pointer}.round:hover{background:var(--cyan);color:#061310}.dots{display:flex;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#4a5060;border:0;padding:0;cursor:pointer}.dot.active{background:var(--cyan);width:22px;border-radius:9px}.drag-tip{position:absolute;bottom:58px;color:#82899a;font-size:11px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:30px 0 18px}.section-head h2{font-size:26px;margin:0}.section-head p{margin:7px 0 0;color:var(--muted);font-size:13px}.search{max-width:360px;width:100%}.search input{width:100%;background:#121620;border:1px solid var(--line);border-radius:11px;padding:13px 15px;color:white;outline:none}.search input:focus{border-color:var(--cyan)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 25px}.filter{border:1px solid var(--line);background:#11141c;color:#c4c8d3;border-radius:30px;padding:10px 16px;cursor:pointer}.filter.active,.filter:hover{background:var(--cyan);border-color:var(--cyan);color:#071512}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.product{background:linear-gradient(150deg,#171c28,#10131b);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer}.product:hover{transform:translateY(-8px) rotateX(3deg);border-color:#6a9e9a;box-shadow:0 22px 45px #0008}.product-art{height:180px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 65%,#344b52,#1a2430 65%);font-size:68px}.product-info{padding:17px}.tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan)}.product h3{font-size:17px;margin:8px 0}.product p{font-size:13px;line-height:1.5;color:var(--muted);min-height:38px}.details{display:inline-block;color:var(--cyan);font-size:12px;font-weight:800;margin-top:8px}.note{margin-top:28px;padding:17px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6}
+.modal{position:fixed;inset:0;background:#020409d9;backdrop-filter:blur(12px);display:none;place-items:center;padding:20px;z-index:10}.modal.open{display:grid}.modal-box{width:min(440px,100%);background:#151a25;border:1px solid #394252;border-radius:22px;padding:28px;text-align:center;box-shadow:0 30px 90px #000}.modal-visual{font-size:86px}.modal h3{font-size:24px;margin:10px}.modal p{color:var(--muted);line-height:1.6;font-size:14px}.close{float:right;background:none;border:0;color:white;font-size:24px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:25px 22px;color:#777f90;text-align:center;font-size:12px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:25px;gap:0}.hero-copy{text-align:center}.hero p{margin:0 auto}.stage{height:410px}.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}.section-head{align-items:start;flex-direction:column}.search{max-width:none}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.stage{height:370px}.showcase-card{height:280px;margin-top:-140px}.deck{height:290px}.stage-label{right:0}.drag-tip{bottom:50px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="logo">BLACK<span>BUY</span></div><nav><span>Início</span><span>Produtos</span><span>Sobre</span></nav></header>
+<header><div class="logo">BLACK<span>BUY</span></div><nav><a href="#inicio">Início</a><a href="#produtos">Produtos</a><a href="#sobre">Sobre</a></nav></header>
 <main>
-<section class="hero"><div class="eyebrow">Curadoria inteligente</div><h1>Os melhores achados.<br><span style="color:var(--accent)">Em um só lugar.</span></h1><p>Descubra produtos que valem a pena, selecionados para facilitar suas escolhas e encontrar boas oportunidades.</p><div class="search"><input id="search" type="search" placeholder="Buscar produtos..."></div></section>
-<section><div class="section-head"><div><h2>Explore os achados</h2><p>Uma seleção para descobrir novidades.</p></div></div>
+<section class="hero" id="inicio">
+<div class="hero-copy"><div class="eyebrow">Curadoria inteligente</div><h1>Descubra.<br><span>Explore.</span><br>Escolha melhor.</h1><p>Achados que merecem sua atenção. Explore nossa vitrine interativa e encontre produtos para facilitar seu dia.</p><a class="cta" href="#produtos">EXPLORAR PRODUTOS ↗</a></div>
+<div class="stage" id="stage" aria-label="Vitrine 3D interativa">
+<div class="stage-label">VITRINE INTERATIVA · 360°</div><div class="deck" id="deck"></div>
+<div class="drag-tip">← arraste para os lados →</div>
+<div class="stage-controls"><button class="round" id="prev" aria-label="Produto anterior">‹</button><div class="dots" id="dots"></div><button class="round" id="next" aria-label="Próximo produto">›</button></div>
+</div></section>
+<section id="produtos"><div class="section-head"><div><h2>Explore os achados</h2><p>Toque em um produto para ver mais detalhes.</p></div><div class="search"><input id="search" type="search" placeholder="Buscar produtos..."></div></div>
 <div class="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Eletrônicos">Eletrônicos</button><button class="filter" data-cat="Casa">Casa</button><button class="filter" data-cat="Beleza">Beleza</button><button class="filter" data-cat="Acessórios">Acessórios</button></div>
-<div class="grid" id="grid">
-<article class="card" data-cat="Eletrônicos"><div class="art">🎧</div><div class="info"><div class="tag">Eletrônicos</div><h3>Fones sem fio</h3><p>Praticidade para ouvir suas músicas e podcasts.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
-<article class="card" data-cat="Casa"><div class="art">💡</div><div class="info"><div class="tag">Casa</div><h3>Luminária moderna</h3><p>Um toque de estilo e aconchego para o ambiente.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
-<article class="card" data-cat="Beleza"><div class="art">✨</div><div class="info"><div class="tag">Beleza</div><h3>Cuidados pessoais</h3><p>Itens práticos para sua rotina de autocuidado.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
-<article class="card" data-cat="Acessórios"><div class="art">⌚</div><div class="info"><div class="tag">Acessórios</div><h3>Relógio casual</h3><p>Um acessório versátil para diferentes ocasiões.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
-<article class="card" data-cat="Eletrônicos"><div class="art">🔊</div><div class="info"><div class="tag">Eletrônicos</div><h3>Caixa de som</h3><p>Som para acompanhar seus momentos.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
-<article class="card" data-cat="Casa"><div class="art">☕</div><div class="info"><div class="tag">Casa</div><h3>Caneca especial</h3><p>Pequenos detalhes que deixam o dia melhor.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
-</div>
-<div class="note">Os itens exibidos são exemplos ilustrativos. Produtos, preços, disponibilidade e links de afiliado serão adicionados após a seleção de ofertas reais e a aprovação nos respectivos programas. A BLACKBUY poderá receber comissão por compras qualificadas realizadas por links de parceiros.</div>
-</section>
-</main><footer>BLACKBUY © 2026 · Achados inteligentes</footer>
+<div class="grid" id="grid"></div>
+<div class="note" id="sobre">Os produtos exibidos são exemplos ilustrativos. Produtos, preços e links de afiliado serão adicionados após a seleção de ofertas reais e a aprovação nos respectivos programas. A BLACKBUY poderá receber comissão por compras qualificadas feitas por links de parceiros.</div>
+</section></main><footer>BLACKBUY © 2026 · Achados inteligentes</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box"><button class="close" id="close" aria-label="Fechar">×</button><div class="modal-visual" id="modalVisual"></div><div class="tag" id="modalCat"></div><h3 id="modalTitle"></h3><p id="modalDesc"></p><p style="color:#69e0d0;font-size:12px">Link de compra será adicionado em breve.</p></div></div>
 <script>
-let category='Todos';const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search');
-function filter(){const q=search.value.toLowerCase();cards.forEach(c=>{c.style.display=(category==='Todos'||c.dataset.cat===category)&&c.innerText.toLowerCase().includes(q)?'':'none'})}
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');category=b.dataset.cat;filter()}));search.addEventListener('input',filter);
+const products=[
+{icon:'🎧',name:'Fones sem fio',cat:'Eletrônicos',desc:'Liberdade para ouvir suas músicas e podcasts com praticidade.'},
+{icon:'💡',name:'Luminária moderna',cat:'Casa',desc:'Iluminação elegante para transformar seu ambiente.'},
+{icon:'✨',name:'Cuidados pessoais',cat:'Beleza',desc:'Itens práticos para deixar sua rotina mais leve.'},
+{icon:'⌚',name:'Relógio casual',cat:'Acessórios',desc:'Um acessório versátil para diferentes ocasiões.'},
+{icon:'🔊',name:'Caixa de som',cat:'Eletrônicos',desc:'Som para acompanhar seus melhores momentos.'},
+{icon:'☕',name:'Caneca especial',cat:'Casa',desc:'Pequenos detalhes que deixam o dia melhor.'}
+];
+let active=0,category='Todos';const deck=document.getElementById('deck'),dots=document.getElementById('dots');
+function drawDeck(){deck.innerHTML='';dots.innerHTML='';products.forEach((p,i)=>{const el=document.createElement('button');el.className='showcase-card';el.innerHTML='<span class="visual">'+p.icon+'</span><small>'+p.cat+'</small><strong>'+p.name+'</strong><em>Toque para explorar</em>';el.setAttribute('aria-label','Ver '+p.name);el.addEventListener('click',()=>{if(i!==active){active=i;updateDeck()}else openProduct(p)});deck.appendChild(el);const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Mostrar '+p.name);d.addEventListener('click',()=>{active=i;updateDeck()});dots.appendChild(d)});updateDeck()}
+function updateDeck(){[...deck.children].forEach((el,i)=>{let diff=i-active;if(diff>products.length/2)diff-=products.length;if(diff< -products.length/2)diff+=products.length;const abs=Math.abs(diff);el.style.transform='translate(-50%,-50%) translateX('+(diff*145)+'px) translateZ('+(-abs*115)+'px) rotateY('+(-diff*17)+'deg) scale('+(1-abs*.13)+')';el.style.opacity=abs>2?'0':String(1-abs*.22);el.style.zIndex=String(10-abs);el.style.pointerEvents=abs>2?'none':'auto';el.style.filter=abs?'brightness(.65)':'none'});[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===active))}
+function move(n){active=(active+n+products.length)%products.length;updateDeck()}
+document.getElementById('prev').addEventListener('click',()=>move(-1));document.getElementById('next').addEventListener('click',()=>move(1));
+let down=false,startX=0;const stage=document.getElementById('stage');stage.addEventListener('pointerdown',e=>{down=true;startX=e.clientX;stage.setPointerCapture(e.pointerId)});stage.addEventListener('pointerup',e=>{if(!down)return;const dx=e.clientX-startX;if(Math.abs(dx)>35)move(dx<0?1:-1);down=false});stage.addEventListener('pointercancel',()=>down=false);
+function openProduct(p){document.getElementById('modalVisual').textContent=p.icon;document.getElementById('modalCat').textContent=p.cat;document.getElementById('modalTitle').textContent=p.name;document.getElementById('modalDesc').textContent=p.desc;document.getElementById('modal').classList.add('open')}
+document.getElementById('close').addEventListener('click',()=>document.getElementById('modal').classList.remove('open'));document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('open')});
+function drawProducts(){const q=document.getElementById('search').value.toLowerCase(),grid=document.getElementById('grid');grid.innerHTML='';products.filter(p=>(category==='Todos'||p.cat===category)&&(p.name+' '+p.cat+' '+p.desc).toLowerCase().includes(q)).forEach(p=>{const el=document.createElement('article');el.className='product';el.innerHTML='<div class="product-art">'+p.icon+'</div><div class="product-info"><div class="tag">'+p.cat+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><span class="details">VER DETALHES ↗</span></div>';el.addEventListener('click',()=>openProduct(p));grid.appendChild(el)})}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');category=b.dataset.cat;drawProducts()}));document.getElementById('search').addEventListener('input',drawProducts);
+drawDeck();drawProducts();
 </script>
 </body></html>
