@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACKBUY — Achados inteligentes</title>
+<script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=4v5qUXAr619TXaw9gvHP-ZSz0nmRHwMzXh9sRaOhua4_b880NChMWr4uAzpTB56x1ftDOHrTIgLBhcRUpn3lQZlnBduR45pt2vHbhEtsFhQbZhpXtOJeTyDp3SPlS1SCmG2un_riQ9sisCisp8T8b6yrKVCuKoQtM4QzIMH0FScnX83kLTOfVLqZqjYqnMac8wd4ltTC_OXa6JoHyeg0YO5bdMrRkqQc6hjGVqkf4ove6nwGu_HPqcA7lukttYF6QaZtnkvmLrdp2_YmioP7w0X-o2wkLvGXIhkVLGFCbo3YmcAF9TIsVb-H-LE4wDAB" charset="UTF-8"></script><style>
+:root{--bg:#08080c;--panel:#12121a;--muted:#a5a2b2;--accent:#b58cff;--line:#272432}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#241638 0,transparent 32%),var(--bg);color:#f7f4ff;font-family:Inter,Arial,sans-serif}
+header{max-width:1160px;margin:auto;padding:25px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px}.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;color:var(--muted);font-size:14px}
+main{max-width:1160px;margin:auto;padding:45px 22px 80px}
+.hero{padding:55px 0 48px;max-width:720px}.eyebrow{color:var(--accent);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.02;margin:18px 0}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:560px}
+.search{display:flex;gap:10px;margin-top:28px;max-width:560px}.search input{flex:1;min-width:0;background:#15141d;border:1px solid var(--line);border-radius:12px;padding:16px;color:white;font-size:15px;outline:none}.search input:focus{border-color:var(--accent)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:25px 0 20px}.section-head h2{font-size:25px;margin:0}.section-head p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 26px}.filter{border:1px solid var(--line);background:#111019;color:#c9c4d4;border-radius:30px;padding:10px 16px;cursor:pointer}.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:#160d23}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(150deg,#171520,#101017);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#8063a9}
+.art{height:190px;display:grid;place-items:center;background:radial-gradient(circle,#30213f,#17141f 70%);font-size:76px}.info{padding:18px}.tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent)}.info h3{font-size:18px;margin:9px 0}.info p{font-size:13px;line-height:1.5;color:var(--muted);min-height:40px}.link{display:block;text-align:center;text-decoration:none;background:#292035;color:#d9c5ff;padding:12px;border-radius:10px;margin-top:16px;font-size:13px;font-weight:700}
+.note{margin-top:30px;padding:17px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:25px 22px;color:#777382;text-align:center;font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}nav{display:none}}@media(max-width:520px){.grid{grid-template-columns:1fr}.hero{padding-top:25px}.art{height:165px}}
+</style>
+</head>
+<body>
+<header><div class="logo">BLACK<span>BUY</span></div><nav><span>Início</span><span>Produtos</span><span>Sobre</span></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">Curadoria inteligente</div><h1>Os melhores achados.<br><span style="color:var(--accent)">Em um só lugar.</span></h1><p>Descubra produtos que valem a pena, selecionados para facilitar suas escolhas e encontrar boas oportunidades.</p><div class="search"><input id="search" type="search" placeholder="Buscar produtos..."></div></section>
+<section><div class="section-head"><div><h2>Explore os achados</h2><p>Uma seleção para descobrir novidades.</p></div></div>
+<div class="filters"><button class="filter active" data-cat="Todos">Todos</button><button class="filter" data-cat="Eletrônicos">Eletrônicos</button><button class="filter" data-cat="Casa">Casa</button><button class="filter" data-cat="Beleza">Beleza</button><button class="filter" data-cat="Acessórios">Acessórios</button></div>
+<div class="grid" id="grid">
+<article class="card" data-cat="Eletrônicos"><div class="art">🎧</div><div class="info"><div class="tag">Eletrônicos</div><h3>Fones sem fio</h3><p>Praticidade para ouvir suas músicas e podcasts.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
+<article class="card" data-cat="Casa"><div class="art">💡</div><div class="info"><div class="tag">Casa</div><h3>Luminária moderna</h3><p>Um toque de estilo e aconchego para o ambiente.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
+<article class="card" data-cat="Beleza"><div class="art">✨</div><div class="info"><div class="tag">Beleza</div><h3>Cuidados pessoais</h3><p>Itens práticos para sua rotina de autocuidado.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
+<article class="card" data-cat="Acessórios"><div class="art">⌚</div><div class="info"><div class="tag">Acessórios</div><h3>Relógio casual</h3><p>Um acessório versátil para diferentes ocasiões.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
+<article class="card" data-cat="Eletrônicos"><div class="art">🔊</div><div class="info"><div class="tag">Eletrônicos</div><h3>Caixa de som</h3><p>Som para acompanhar seus momentos.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
+<article class="card" data-cat="Casa"><div class="art">☕</div><div class="info"><div class="tag">Casa</div><h3>Caneca especial</h3><p>Pequenos detalhes que deixam o dia melhor.</p><a class="link" href="#" onclick="return false">Link de afiliado em breve</a></div></article>
+</div>
+<div class="note">Os itens exibidos são exemplos ilustrativos. Produtos, preços, disponibilidade e links de afiliado serão adicionados após a seleção de ofertas reais e a aprovação nos respectivos programas. A BLACKBUY poderá receber comissão por compras qualificadas realizadas por links de parceiros.</div>
+</section>
+</main><footer>BLACKBUY © 2026 · Achados inteligentes</footer>
+<script>
+let category='Todos';const cards=[...document.querySelectorAll('.card')],search=document.getElementById('search');
+function filter(){const q=search.value.toLowerCase();cards.forEach(c=>{c.style.display=(category==='Todos'||c.dataset.cat===category)&&c.innerText.toLowerCase().includes(q)?'':'none'})}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');category=b.dataset.cat;filter()}));search.addEventListener('input',filter);
+</script>
+</body></html>
