@@ -21,7 +21,7 @@ footer{border-top:1px solid var(--line);padding:25px 22px;color:#82788f;text-ali
 @media(max-width:520px){.grid{grid-template-columns:1fr}.showcase{height:350px}.float-item{width:125px;height:155px}.item-main{width:165px;height:195px}.item-left{left:0}.item-right{right:0}.item-bottom{left:17%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
-<header><div class="logo">BLACK<span>BUY</span></div><nav><a href="#inicio">Início</a><a href="#produtos">Produtos</a><a class="fav-nav" href="#favoritos">♡ Favoritos <span class="fav-count" id="favCount">0</span></a><a href="#sobre">Sobre</a></nav></header>
+<header><div class="logo">BLACK<span>BUY</span></div><nav><a href="#inicio">Início</a><a href="#produtos">Produtos</a><a class="fav-nav" href="favoritos.html">♡ Favoritos <span class="fav-count" id="favCount">0</span></a><a href="#sobre">Sobre</a></nav></header>
 <main>
 <section class="hero" id="inicio"><div class="hero-copy"><div class="eyebrow">Curadoria inteligente</div><h1>Os melhores achados.<br><span>Em um só lugar.</span></h1><p>Descubra produtos que valem a pena, selecionados para facilitar suas escolhas e encontrar boas oportunidades.</p><a class="cta" href="#produtos">EXPLORAR PRODUTOS ↗</a></div>
 <div class="showcase" aria-label="Vitrine com produtos em animação automática">
@@ -44,8 +44,8 @@ const products=[{icon:'🎧',image:'https://cdn.shopify.com/s/files/1/0742/2823/
 {icon:'💇',image:'https://a-static.mlcdn.com.br/420x420/escova-modeladora-britania-bec04-turmalina-com-ions-60w-1-velocidade/magazineluiza/226802700/0771952100d2ced57e20c6c30ef64ee1.jpg',name:'Escova Modeladora Britânia BEC04',cat:'Beleza',desc:'Escova modeladora bivolt com tecnologia Tourmaline Íon, 60W, uma velocidade e temperatura máxima de 210°C.',price:'R$ 89,29 no Pix*',rating:'4,6/5 · mais de 1,4 mil avaliações',url:'https://www.amazon.com.br/s?k=Britania+BEC04&tag=blackbuybrasi-20',real:true}
 ];
 let featured=3,category='Todos';const mainEmoji=document.getElementById('mainEmoji'),mainCategory=document.getElementById('mainCategory'),mainName=document.getElementById('mainName');
-const FAVORITES_KEY='blackbuy-favorites-v1';let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]'))}catch(e){favorites=new Set()}
-function saveFavorites(){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify([...favorites]))}catch(e){}updateFavoriteCount();drawFavorites()}
+const FAVORITES_KEY='blackbuy-favorites-v1';let favorites=new Set();try{const stored=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');favorites=new Set(stored.map(item=>typeof item==='string'?item:item.name).filter(Boolean));}catch(e){favorites=new Set()}
+function saveFavorites(){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(products.filter(p=>favorites.has(p.name))))}catch(e){}updateFavoriteCount();drawFavorites()}
 function updateFavoriteCount(){document.getElementById('favCount').textContent=favorites.size}
 function toggleFavorite(name){if(favorites.has(name))favorites.delete(name);else favorites.add(name);saveFavorites();drawProducts()}
 function rotateFeature(){featured=(featured+1)%products.length;const p=products[featured];mainEmoji.textContent=p.icon;mainCategory.textContent=p.cat;mainName.textContent=p.name}
