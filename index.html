@@ -63,6 +63,7 @@ const products=[{icon:'🎧',image:'https://cdn.shopify.com/s/files/1/0742/2823/
 {icon:'🛌',image:'https://down-br.img.susercontent.com/file/br-11134207-81z1k-mg6zb4dfbldxfa',name:'Pijama Baby Doll Feminino',cat:'Beleza',desc:'Conjunto baby doll confortável com opções de cores, tamanhos e kits. Confira a tabela de medidas e os detalhes do tecido no anúncio.',price:'R$ 27,90 a R$ 59,00',rating:'4,8/5 · 3,9 mil avaliações · 9 mil+ vendidos',url:'https://s.shopee.com.br/9pgQNqF3Ve',real:true,store:'Shopee'},
 {icon:'🔋',image:'https://cf.shopee.com.br/file/sg-11134201-81zvk-mik9ovwbhszk62_tn',name:'Mini Power Bank 10.000mAh com 2 Saídas',cat:'Eletrônicos',desc:'Carregador portátil compacto com opções de conectores Tipo-C e Lightning e capacidades/modelos variados.',price:'R$ 31,99',rating:'4,6/5 · 8,2 mil avaliações · 10 mil+ vendidos',url:'https://s.shopee.com.br/4B23dRMxNm',real:true,store:'Shopee'}
 ];
+let featured=3,category='Todos';
 const mainEmoji=document.getElementById('mainEmoji'),mainCategory=document.getElementById('mainCategory'),mainName=document.getElementById('mainName');
 const FAVORITES_KEY='blackbuy-favorites-v1';let favorites=new Set();try{const stored=JSON.parse(localStorage.getItem(FAVORITES_KEY)||'[]');favorites=new Set(stored.map(item=>typeof item==='string'?item:item.name).filter(Boolean));}catch(e){favorites=new Set()}
 function saveFavorites(){try{localStorage.setItem(FAVORITES_KEY,JSON.stringify(products.filter(p=>favorites.has(p.name))))}catch(e){}updateFavoriteCount()}
