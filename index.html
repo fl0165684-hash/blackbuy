@@ -25,8 +25,45 @@ footer{border-top:1px solid var(--line);padding:25px 22px;color:#82788f;text-ali
 .assistant-launch{position:fixed;right:22px;bottom:22px;z-index:20;border:1px solid #d9bdff;background:linear-gradient(130deg,#d0b2ff,#9864d8);color:#190f25;border-radius:999px;padding:14px 19px;font-weight:900;box-shadow:0 12px 35px #0009,0 0 25px #b58aff55;cursor:pointer}.assistant-panel{position:fixed;right:22px;bottom:86px;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100vh - 120px));z-index:21;display:none;flex-direction:column;overflow:hidden;border:1px solid #76549b;border-radius:20px;background:#130e1d;box-shadow:0 25px 80px #000b}.assistant-panel.open{display:flex}.assistant-head{padding:16px;background:linear-gradient(120deg,#342044,#1b1428);display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #49345d}.assistant-head strong{font-size:14px}.assistant-head small{display:block;color:#c4b1d9;margin-top:4px}.assistant-close{border:0;background:none;color:#fff;font-size:24px;cursor:pointer}.assistant-messages{padding:15px;overflow:auto;display:flex;flex-direction:column;gap:11px;flex:1}.assistant-msg{max-width:92%;padding:11px 13px;border-radius:14px;background:#241a32;color:#eee5f7;font-size:13px;line-height:1.5;white-space:pre-wrap}.assistant-msg.user{align-self:flex-end;background:#a77add;color:#160d22}.assistant-msg a{color:#d7baff;font-weight:800}.assistant-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:0 13px 10px}.assistant-suggestions button{border:1px solid #594071;background:#20172d;color:#d8c4ee;border-radius:20px;padding:7px 10px;font-size:11px;cursor:pointer}.assistant-form{display:flex;gap:8px;padding:12px;border-top:1px solid #382747}.assistant-form input{flex:1;min-width:0;background:#21182c;border:1px solid #594071;border-radius:11px;padding:12px;color:white;outline:none}.assistant-form button{border:0;border-radius:11px;padding:0 14px;background:#b58aff;color:#190f25;font-weight:900;cursor:pointer}@media(max-width:520px){.assistant-launch{right:14px;bottom:14px}.assistant-panel{right:14px;bottom:76px}}
 
 .smart-filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:-8px 0 18px;padding:14px;border:1px solid var(--line);border-radius:15px;background:#130f1c}.smart-filter label{display:flex;flex-direction:column;gap:7px;color:#cfc2df;font-size:11px}.smart-filter input,.smart-filter select{width:100%;min-width:0;background:#21182c;border:1px solid #594071;border-radius:9px;padding:10px;color:#fff;outline:none}.smart-filter input:focus,.smart-filter select:focus{border-color:var(--purple)}.smart-filter .smart-check{flex-direction:row;align-items:center;justify-content:center;gap:8px;border:1px solid #594071;border-radius:9px;padding:8px}.smart-check input{width:auto;accent-color:#b58aff}.filter-summary{color:var(--muted);font-size:12px;margin:0 0 14px}.smart-actions{display:flex;align-items:end}.smart-actions button{width:100%;padding:10px;border:1px solid #735394;border-radius:9px;background:#2a1d3a;color:#e8d8fa;font-weight:800;cursor:pointer}@media(max-width:700px){.smart-filter{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.smart-filter{grid-template-columns:1fr 1fr}}
+
+.theme-toggle{border:1px solid var(--line);background:var(--panel);color:inherit;border-radius:999px;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--purple)}
+body[data-theme="light"]{--bg:#f5f3f8;--panel:#fff;--muted:#625b6d;--line:#ded7e8;background:radial-gradient(ellipse at 78% 12%,#e9ddf7 0,transparent 32%),radial-gradient(ellipse at 12% 55%,#eee7f5 0,transparent 34%),var(--bg);color:#21182b}
+body[data-theme="light"] nav a:hover{color:#21182b}
+body[data-theme="light"] .hero p,body[data-theme="light"] .surprise-zone p,body[data-theme="light"] .section-head p,body[data-theme="light"] .product p,body[data-theme="light"] .note{color:#625b6d}
+body[data-theme="light"] .surprise-zone{background:radial-gradient(circle at 85% 15%,#d9c4f044,transparent 38%),linear-gradient(135deg,#fff,#f1ebf8);border-color:#d8c7e8;box-shadow:0 18px 45px #44305a12}
+body[data-theme="light"] .search input,body[data-theme="light"] .smart-filter input,body[data-theme="light"] .smart-filter select{background:#fff;color:#21182b;border-color:#ded7e8}
+body[data-theme="light"] .filter{background:#fff;color:#51475d;border-color:#ded7e8}
+body[data-theme="light"] .product{background:#fff;border-color:#e2dbea;box-shadow:0 8px 25px #3d2b5010}
+body[data-theme="light"] .product-art{background:radial-gradient(ellipse at 50% 60%,#e7d9f5,#f5f1f9 70%);border-bottom-color:#e2dbea}
+body[data-theme="light"] .product-info{background:#fff}
+body[data-theme="light"] .product-info>strong{color:#21182b!important}
+body[data-theme="light"] .note{border-color:#ded7e8}
+body[data-theme="light"] .modal{background:#21182b99}
+body[data-theme="light"] .modal-box{background:#fff;border-color:#ded0ed;color:#21182b}
+body[data-theme="light"] .modal p{color:#625b6d}
+body[data-theme="light"] .price-alert-box{background:#f7f3fb;border-color:#ded0ed}
+body[data-theme="light"] .price-alert-box>strong,body[data-theme="light"] .price-alert-form label{color:#40334e}
+body[data-theme="light"] .price-alert-form input{background:#fff;color:#21182b;border-color:#ded0ed}
+body[data-theme="light"] footer{border-color:#ded7e8;color:#71687c}
+body[data-theme="light"] .legal-links a{color:#7650a0}
+body[data-theme="light"] .assistant-panel{background:#fff;border-color:#d8c7e8}
+body[data-theme="light"] .assistant-head{background:linear-gradient(120deg,#eee5f8,#fff);border-color:#ded7e8;color:#21182b}
+body[data-theme="light"] .assistant-head small{color:#625b6d}
+body[data-theme="light"] .assistant-close{color:#21182b}
+body[data-theme="light"] .assistant-msg{background:#f0eaf6;color:#30243c}
+body[data-theme="light"] .assistant-msg.user{background:#b58aff;color:#160d22}
+body[data-theme="light"] .assistant-suggestions button{background:#f7f3fb;color:#514064;border-color:#ded0ed}
+body[data-theme="light"] .assistant-form{border-color:#ded7e8}
+body[data-theme="light"] .assistant-form input{background:#fff;color:#21182b;border-color:#ded0ed}
+body[data-theme="light"] .smart-filter{background:#fff;border-color:#ded7e8}
+body[data-theme="light"] .smart-filter label,body[data-theme="light"] .filter-summary{color:#625b6d}
+body[data-theme="light"] .smart-filter .smart-check{border-color:#ded0ed}
+body[data-theme="light"] .smart-actions button{background:#f1eaf8;color:#49345d;border-color:#d8c7e8}
+@media(max-width:800px){.theme-toggle{margin-top:2px}}
+
 </style></head><body>
-<header><div class="logo">BLACK<span>BUY</span></div><nav><a href="#inicio">Início</a><a href="#achados">Achados do dia</a><a href="#produtos">Produtos</a><a class="fav-nav" href="favoritos.html">♡ Favoritos <span class="fav-count" id="favCount">0</span></a><a href="#sobre">Sobre</a></nav></header>
+<header><div class="logo">BLACK<span>BUY</span></div><nav><a href="#inicio">Início</a><a href="#achados">Achados do dia</a><a href="#produtos">Produtos</a><a class="fav-nav" href="favoritos.html">♡ Favoritos <span class="fav-count" id="favCount">0</span></a><a href="#sobre">Sobre</a></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">☀️ Tema claro</button></header>
 <main>
 <section class="hero" id="inicio"><div class="hero-copy"><div class="eyebrow">Curadoria inteligente</div><h1>Encontre seu<br><span>próximo favorito.</span></h1><p>Descubra produtos que valem a pena, selecionados para facilitar suas escolhas e encontrar boas oportunidades.</p><a class="cta" href="#produtos">EXPLORAR PRODUTOS ↗</a></div>
 <div class="showcase" aria-label="Vitrine com produtos em animação automática">
@@ -188,6 +225,14 @@ function checkPriceAlerts(){let changed=false;priceAlerts.forEach(a=>{const p=pr
 function openProduct(p){const visual=document.getElementById('modalVisual');visual.innerHTML=p.image?'<img src="'+p.image+'" alt="'+p.name+'" style="width:100%;max-height:230px;object-fit:contain;">':p.icon;const modalImage=visual.querySelector('img');if(modalImage)modalImage.addEventListener('error',()=>{visual.textContent=p.icon||'🛍️'},{once:true});document.getElementById('modalCat').textContent=p.cat;document.getElementById('modalTitle').textContent=p.name;document.getElementById('modalDesc').textContent=p.desc+(p.price?' Preço informado: '+p.price+' (pode mudar no site da loja).':'');const buy=document.getElementById('modalBuy');buy.href=p.url||'#';buy.textContent=p.store==='Magalu'?'COMPRAR NO MAGALU ↗':p.store==='Shopee'?'COMPRAR NA SHOPEE ↗':'COMPRAR NA AMAZON ↗';buy.style.display=p.url?'inline-block':'none';document.getElementById('shareOffer').onclick=()=>{const message='Olha este achado na BLACKBUY: '+p.name+(p.price?' — '+p.price:'')+'. Confira a oferta: '+p.url+' (link de divulgação; a BLACKBUY pode receber comissão).';window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener,noreferrer')};document.getElementById('alertTarget').value='';document.getElementById('alertFeedback').textContent='';const existingAlert=priceAlerts.find(a=>a.name===p.name);if(existingAlert)document.getElementById('alertTarget').value=existingAlert.target;document.getElementById('savePriceAlert').onclick=()=>savePriceAlert(p);document.getElementById('modal').classList.add('open')}
 document.getElementById('close').addEventListener('click',()=>document.getElementById('modal').classList.remove('open'));document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('open')});
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');category=b.dataset.cat;drawProducts()}));document.getElementById('search').addEventListener('input',drawProducts);['maxPrice','sortProducts','storeFilter','onlyFavorites'].forEach(id=>document.getElementById(id).addEventListener('input',drawProducts));document.getElementById('clearSmartFilters').addEventListener('click',()=>{document.getElementById('maxPrice').value='';document.getElementById('sortProducts').value='recommended';document.getElementById('storeFilter').value='all';document.getElementById('onlyFavorites').checked=false;document.getElementById('search').value='';category='Todos';document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.cat==='Todos'));drawProducts()});document.getElementById('surpriseBtn').addEventListener('click',()=>{const picks=products.filter(p=>p.url);if(!picks.length)return;const pick=picks[Math.floor(Math.random()*picks.length)];openProduct(pick)});
+
+const THEME_KEY='blackbuy-theme-v1';
+const themeToggle=document.getElementById('themeToggle');
+function applyTheme(theme){const light=theme==='light';document.body.dataset.theme=light?'light':'dark';themeToggle.textContent=light?'🌙 Tema escuro':'☀️ Tema claro';themeToggle.setAttribute('aria-label',light?'Ativar tema escuro':'Ativar tema claro');document.querySelector('meta[name="theme-color"]').content=light?'#f5f3f8':'#090711';}
+let savedTheme='dark';try{savedTheme=localStorage.getItem(THEME_KEY)==='light'?'light':'dark'}catch(e){}
+applyTheme(savedTheme);
+themeToggle.addEventListener('click',()=>{const next=document.body.dataset.theme==='light'?'dark':'light';applyTheme(next);try{localStorage.setItem(THEME_KEY,next)}catch(e){}});
+
 drawProducts();drawDailyPicks();updateFavoriteCount();checkPriceAlerts();
 const assistantPanel=document.getElementById('assistantPanel');
 document.getElementById('assistantLaunch').addEventListener('click',()=>assistantPanel.classList.toggle('open'));
