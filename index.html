@@ -62,6 +62,55 @@ body[data-theme="light"] .smart-filter .smart-check{border-color:#ded0ed}
 body[data-theme="light"] .smart-actions button{background:#f1eaf8;color:#49345d;border-color:#d8c7e8}
 @media(max-width:800px){.theme-toggle{margin-top:2px}}
 
+
+/* Refinamento visual BLACKBUY — dezembro/2026 */
+header{position:sticky;top:0;z-index:30;max-width:none;padding:15px max(22px,calc((100vw - 1180px)/2 + 22px));background:rgba(9,7,17,.82);backdrop-filter:blur(20px) saturate(145%);border-bottom:1px solid rgba(181,138,255,.13);box-shadow:0 10px 35px rgba(0,0,0,.16)}
+.logo{font-size:25px;text-shadow:0 0 24px rgba(181,138,255,.18)}
+nav{align-items:center}
+nav a{transition:color .2s ease,transform .2s ease}
+nav a:hover{transform:translateY(-1px)}
+.hero{min-height:455px;gap:34px}
+.hero-copy{position:relative;padding:34px 30px;border:1px solid rgba(181,138,255,.18);border-radius:28px;background:linear-gradient(135deg,rgba(37,25,53,.74),rgba(17,13,26,.54));box-shadow:0 25px 65px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.06);overflow:hidden}
+.hero-copy:before{content:"";position:absolute;width:240px;height:240px;right:-125px;top:-145px;border-radius:50%;background:#a46be4;filter:blur(85px);opacity:.23;pointer-events:none}
+.hero-copy>*{position:relative}
+.eyebrow{letter-spacing:3.3px}
+h1{letter-spacing:-2.5px}
+.cta,.surprise-btn,.details{transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.cta:hover,.surprise-btn:hover{transform:translateY(-3px);filter:brightness(1.07);box-shadow:0 16px 38px #a46be666}
+.showcase{filter:drop-shadow(0 22px 28px rgba(0,0,0,.18))}
+.float-item{border-color:rgba(222,197,255,.32);background:linear-gradient(145deg,rgba(65,43,85,.9),rgba(20,14,30,.94));box-shadow:0 28px 70px #0009,inset 0 1px rgba(255,255,255,.17),inset 0 -1px rgba(181,138,255,.12)}
+.surprise-zone{position:relative;overflow:hidden;border-color:rgba(181,138,255,.4);box-shadow:0 22px 55px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.07)}
+.surprise-zone:after{content:"✦";position:absolute;right:31%;top:15px;color:#d9bdff;font-size:20px;opacity:.5;pointer-events:none}
+.section-head{padding-top:8px}
+.section-head h2{letter-spacing:-.7px}
+.search input{transition:border-color .2s,box-shadow .2s}
+.search input:focus{box-shadow:0 0 0 4px rgba(181,138,255,.12)}
+.filters{gap:10px}
+.filter{transition:background .2s,border-color .2s,transform .2s}
+.filter:hover{transform:translateY(-2px)}
+.grid{gap:20px}
+.product{border-color:rgba(181,138,255,.18);box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.product-art{background:radial-gradient(ellipse at 50% 55%,#634184,#261a36 72%);border-bottom-color:rgba(207,176,255,.18)}
+.product-art img{transition:transform .35s ease,filter .35s ease}
+.product:hover .product-art img{transform:scale(1.045);filter:drop-shadow(0 12px 15px rgba(0,0,0,.2))}
+.product-info{background:linear-gradient(155deg,#21192d,#120e1a)}
+.product h3{line-height:1.35;letter-spacing:-.25px}
+.product p{line-height:1.6}
+.product .details{letter-spacing:.7px}
+.note{background:rgba(21,16,32,.48)}
+body[data-theme="light"] header{background:rgba(248,246,251,.86);border-bottom-color:#e5d9f1;box-shadow:0 10px 30px rgba(68,48,90,.08)}
+body[data-theme="light"] .hero-copy{background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(244,238,250,.86));border-color:#dfd0ed;box-shadow:0 25px 65px rgba(68,48,90,.09)}
+body[data-theme="light"] .hero-copy:before{opacity:.12}
+body[data-theme="light"] .float-item{background:linear-gradient(145deg,#fff,#f0e7f8);border-color:#ddc9ef;box-shadow:0 25px 55px rgba(68,48,90,.16),inset 0 1px #fff}
+body[data-theme="light"] .float-item strong{color:#21182b}
+body[data-theme="light"] .product{background:#fff;border-color:#e4d9ee;box-shadow:0 12px 32px rgba(68,48,90,.08)}
+body[data-theme="light"] .product-info{background:linear-gradient(155deg,#fff,#f8f4fb)}
+body[data-theme="light"] .product-art{background:radial-gradient(ellipse at 50% 55%,#e7d8f4,#f5effa 72%);border-bottom-color:#e8dcef}
+body[data-theme="light"] .note{background:rgba(255,255,255,.72)}
+@media(max-width:800px){header{position:relative;padding:16px 14px}.hero{gap:15px}.hero-copy{padding:28px 22px}}
+@media(max-width:520px){.hero-copy{padding:25px 18px;border-radius:22px}h1{letter-spacing:-1.7px}.grid{gap:11px}.product{border-radius:15px}.product-art{border-radius:0}}
+@media(prefers-reduced-motion:reduce){.product-art img,.filter,nav a,.cta,.surprise-btn,.details{transition:none!important}}
+
 </style></head><body>
 <header><div class="logo">BLACK<span>BUY</span></div><nav><a href="#inicio">Início</a><a href="#achados">Achados do dia</a><a href="#produtos">Produtos</a><a class="fav-nav" href="favoritos.html">♡ Favoritos <span class="fav-count" id="favCount">0</span></a><a href="#sobre">Sobre</a></nav><button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">☀️ Tema claro</button></header>
 <main>
